@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="DIANA COSMETOLOGY. Бережный уход за кожей, чистки, пилинги и массаж лица в Тараклии и Кагуле.">
+  <title>DIANA COSMETOLOGY — Тараклия • Кагул</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#FAF8F5; --paper:#fff; --ink:#232524; --muted:#777B74;
+      --sage:#5C6B5D; --sage-dark:#465447; --sand:#E8E2D9;
+      --line:#E9E5DE; --soft:#F2EFE9; --serif:"Cormorant Garamond", Georgia, serif;
+      --sans:"Manrope", Arial, sans-serif; --radius:22px; --wrap:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    button,input,select,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer}
+    .wrap{width:min(var(--wrap),calc(100% - 48px));margin-inline:auto}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--sage);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:var(--sage)}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+    h1{font-size:clamp(46px,6vw,78px);line-height:.98;margin:24px 0}
+    h2{font-size:clamp(38px,4.5vw,56px);line-height:1.02;margin:14px 0}
+    .section-intro{max-width:600px;color:var(--muted);margin:0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:36px}
+    .section{padding:105px 0}
+    .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 22px;border:1px solid var(--sage);border-radius:999px;background:var(--sage);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;transition:background .25s,border-color .25s,transform .25s}
+    .btn:hover{background:var(--sage-dark);border-color:var(--sage-dark);transform:translateY(-2px)}
+    .btn-outline{background:transparent;color:var(--sage)}
+    .btn-outline:hover{color:white}
+    .btn-light{background:#fff;color:var(--ink);border-color:#fff}
+    .btn-light:hover{background:var(--soft);color:var(--ink);border-color:var(--soft)}
+    .icon{width:18px;height:18px;display:inline-block;flex:none}
+    /* Header */
+    .header{height:82px;display:flex;align-items:center;border-bottom:1px solid rgba(35,37,36,.07);background:rgba(250,248,245,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;flex-direction:column;line-height:1.2}
+    .brand strong{font-size:12px;letter-spacing:.17em;font-weight:800}
+    .brand span{font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:5px}
+    .nav{display:flex;align-items:center;gap:28px}
+    .nav a{font-size:11px;color:#5F645F;transition:color .2s}
+    .nav a:hover{color:var(--sage)}
+    .header .btn{min-height:42px;padding:0 18px;font-size:10px}
+    .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:50%;width:42px;height:42px;color:var(--ink)}
+    /* Hero */
+    .hero{padding:72px 0 84px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:7%}
+    .hero-copy{padding:25px 0}
+    .hero h1 em{font-style:normal;color:var(--sage)}
+    .hero-desc{max-width:560px;color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+    .city-switch{display:inline-flex;align-items:center;padding:5px;background:#EEEAE3;border-radius:999px;gap:3px}
+    .city-switch button{position:relative;z-index:1;border:0;background:transparent;color:#777B74;border-radius:999px;padding:10px 19px;font-size:11px;font-weight:800;transition:color .25s;white-space:nowrap}
+    .city-switch button[aria-pressed="true"]{background:var(--sage);color:#fff;box-shadow:0 3px 9px #3444341a}
+    .city-label{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
+    .hero-visual{min-height:510px;position:relative;display:grid;place-items:center}
+    .visual-backdrop{position:absolute;width:min(88%,430px);height:440px;border-radius:48% 48% 8px 8px;background:linear-gradient(145deg,#E9E5DC,#DADFD5);right:2%;top:22px}
+    .visual-inner{position:relative;width:min(80%,350px);height:420px;border-radius:48% 48% 7px 7px;overflow:hidden;background:linear-gradient(160deg,#F5F0E7 0%,#D8DED3 60%,#B9C5B6 100%);display:flex;align-items:center;justify-content:center}
+    .visual-inner:before{content:"";position:absolute;width:240px;height:310px;border:1px solid #ffffffa8;border-radius:48% 48% 45% 45%;transform:rotate(-13deg);top:45px;left:50px}
+    .visual-inner:after{content:"";position:absolute;width:180px;height:230px;border:1px solid #ffffff80;border-radius:50%;transform:rotate(24deg);top:100px;right:28px}
+    .face-art{position:relative;z-index:1;width:220px;height:290px;color:#6C7A6C;opacity:.82}
+    .visual-note{position:absolute;left:0;bottom:28px;background:#fff;padding:17px 20px;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px #343b3210;max-width:205px}
+    .visual-note strong{display:block;font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.1}
+    .visual-note span{font-size:9px;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}
+    .hero-index{position:absolute;right:0;bottom:12px;color:#9B9D96;font-family:var(--serif);font-size:18px}
+    /* Service cards */
+    .services{background:#F3F0EA}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:27px;min-height:255px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+    .service-card:hover{transform:translateY(-5px);border-color:#C9D0C5}
+    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .number{font-family:var(--serif);font-size:20px;color:#A5A99F}
+    .service-symbol{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F0F2ED;color:var(--sage)}
+    .service-card h3{font-family:var(--serif);font-size:25px;line-height:1.08;font-weight:600;margin-bottom:10px}
+    .service-card p{font-size:11px;line-height:1.8;color:var(--muted);margin-bottom:22px}
+    .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+    .price{font-weight:800;font-size:16px;white-space:nowrap}
+    .price small{font-size:10px;font-weight:600;color:var(--muted)}
+    .choose{border:0;background:transparent;color:var(--sage);font-size:10px;font-weight:800;padding:8px 0;border-bottom:1px solid #B7C0B4}
+    .choose:hover{color:var(--sage-dark);border-color:var(--sage-dark)}
+    /* Massage */
+    .massage-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:7%;align-items:start}
+    .massage-aside{position:sticky;top:115px}
+    .massage-aside h2{max-width:360px}
+    .massage-aside p{color:var(--muted);font-size:12px;max-width:340px}
+    .massage-aside .city-switch{margin:18px 0}
+    .plans{display:grid;gap:12px}
+    .plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:17px;transition:opacity .2s,transform .2s}
+    .plan h3{font-family:var(--serif);font-size:23px;line-height:1.1;margin:0 0 5px;font-weight:600}
+    .plan p{margin:0;color:var(--muted);font-size:10px}
+    .plan-price{text-align:right;min-width:116px}
+    .plan-price strong{font-size:19px;display:block;white-space:nowrap}
+    .plan-price span{font-size:10px;color:var(--sage);font-weight:700}
+    .saving{font-size:9px;color:var(--sage);background:#EEF1EB;border-radius:999px;padding:4px 8px;display:inline-block;margin-top:5px}
+    .massage-note{margin-top:16px;padding:18px 20px;border-radius:14px;background:#EEF0EA;color:#596657;font-size:11px;line-height:1.8;display:flex;gap:12px;align-items:flex-start}
+    .massage-note .icon{margin-top:2px}
+    /* Benefits */
+    .benefits{background:#F3F0EA}
+    .benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .benefit{padding:25px 22px;border:1px solid #E5E1D9;background:#FAF8F5;border-radius:18px;min-height:185px}
+    .benefit-icon{width:38px;height:38px;border-radius:50%;background:#E9EDE6;color:var(--sage);display:grid;place-items:center;margin-bottom:22px}
+    .benefit h3{font-family:var(--serif);font-size:22px;line-height:1.1;font-weight:600;margin-bottom:8px}
+    .benefit p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}
+    /* Booking */
+    .booking{padding:110px 0}
+    .booking-shell{display:grid;grid-template-columns:.8fr 1.2fr;background:#EAEDE6;border-radius:28px;overflow:hidden}
+    .booking-intro{padding:48px 42px;display:flex;flex-direction:column;justify-content:space-between;min-height:550px}
+    .booking-intro h2{font-size:clamp(40px,4.5vw,58px)}
+    .booking-intro p{font-size:12px;color:#697268;max-width:300px}
+    .booking-mark{font-family:var(--serif);font-size:80px;line-height:1;color:#B7C1B2;letter-spacing:-.08em}
+    .booking-form{background:#fff;padding:46px 48px}
+    .form-title{font-family:var(--serif);font-size:30px;margin-bottom:25px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:10px;font-weight:800;color:#5F655F}
+    .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#FCFBF9;border-radius:10px;padding:13px 14px;color:var(--ink);outline:none;font-size:12px;transition:border-color .2s,box-shadow .2s}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#9BAA98;box-shadow:0 0 0 3px #5C6B5D12}
+    .field textarea{min-height:90px;resize:vertical}
+    .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%235C6B5D' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+    .selected-price{font-size:10px;color:var(--sage);font-weight:800;margin-top:-7px;min-height:16px}
+    .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+    .form-actions .btn{font-size:10px;padding:0 12px;min-height:48px}
+    .form-hint{font-size:9px;color:#92968E;margin:13px 0 0;line-height:1.7}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#263329;color:white;padding:13px 20px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:0 8px 25px #0002;max-width:calc(100% - 32px);text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    /* Footer */
+    footer{background:#232A24;color:#F7F5F0;padding:38px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .footer-brand strong{font-size:11px;letter-spacing:.17em}
+    .footer-brand span,.footer-meta{display:block;color:#B4B9B0;font-size:10px;margin-top:6px}
+    .footer-links{display:flex;gap:22px;align-items:center;font-size:11px}
+    .footer-links a{color:#E4E7E0}
+    .footer-links a:hover{color:#fff}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:900px){
+      .nav{gap:16px}.nav a{font-size:10px}
+      .hero-grid{gap:3%}.hero-visual{min-height:450px}.visual-inner{height:370px}.visual-backdrop{height:390px}
+      .service-grid{grid-template-columns:repeat(2,1fr)}
+      .massage-grid{grid-template-columns:.8fr 1.2fr;gap:4%}
+      .benefit-grid{grid-template-columns:repeat(2,1fr)}
+      .booking-intro{padding:38px 30px}.booking-form{padding:38px 30px}
+    }
+    @media(max-width:680px){
+      html{scroll-padding-top:78px}
+      .wrap{width:min(100% - 36px,var(--wrap))}
+      .header{height:70px}.header .wrap{width:calc(100% - 32px)}
+      .menu-toggle{display:grid;place-items:center}
+      .nav{display:none;position:absolute;top:69px;left:0;right:0;padding:18px 22px 22px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      .nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+      .nav .mobile-book{display:block;margin-top:15px}.header-cta{display:none}
+      .hero{padding:45px 0 62px}
+      .hero-grid{grid-template-columns:1fr;gap:8px}
+      .hero-copy{padding:0}
+      h1{font-size:clamp(43px,12vw,62px);margin:19px 0}
+      .hero-desc{font-size:12px;line-height:1.85;margin-bottom:20px}
+      .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+      .hero-actions .btn{padding:0 10px;font-size:9px;min-height:47px}
+      .hero-visual{min-height:350px;margin-top:15px}
+      .visual-backdrop{height:310px;width:78%;right:9%;top:10px}
+      .visual-inner{height:300px;width:65%}
+      .face-art{width:170px;height:230px}
+      .visual-note{left:0;bottom:10px;padding:13px 15px;max-width:170px}
+      .visual-note strong{font-size:19px}.hero-index{right:4px;bottom:4px}
+      .section{padding:72px 0}
+      .section-head{display:block;margin-bottom:25px}
+      .section-head .section-intro{margin-top:12px;font-size:12px}
+      h2{font-size:43px}
+      .service-grid{grid-template-columns:1fr;gap:10px}
+      .service-card{min-height:0;padding:22px}
+      .card-top{margin-bottom:15px}
+      .service-card h3{font-size:24px}
+      .service-card p{margin-bottom:15px}
+      .massage-grid{grid-template-columns:1fr;gap:22px}
+      .massage-aside{position:static}
+      .massage-aside h2{max-width:100%}
+      .massage-aside p{font-size:11px}
+      .massage-aside .city-switch{margin:10px 0 0}
+      .plan{padding:18px 16px;gap:10px}
+      .plan h3{font-size:21px}
+      .plan-price{min-width:96px}
+      .plan-price strong{font-size:17px}
+      .benefit-grid{grid-template-columns:1fr 1fr;gap:9px}
+      .benefit{padding:18px 15px;min-height:170px}
+      .benefit h3{font-size:20px}
+      .booking{padding:72px 0}
+      .booking-shell{grid-template-columns:1fr;border-radius:21px}
+      .booking-intro{min-height:0;padding:30px 24px 20px}
+      .booking-intro h2{font-size:43px;margin:12px 0}
+      .booking-intro p{font-size:11px}
+      .booking-mark{font-size:55px;align-self:flex-end;margin-top:-5px}
+      .booking-form{padding:28px 22px 25px}
+      .form-title{font-size:27px;margin-bottom:19px}
+      .form-grid{grid-template-columns:1fr;gap:13px}
+      .field.full{grid-column:auto}
+      .form-actions{grid-template-columns:1fr;gap:9px}
+      .form-actions .btn{font-size:10px}
+      .footer-row{flex-direction:column;align-items:flex-start;gap:20px}
+      .footer-links{flex-wrap:wrap;gap:16px}
+    }
+    @media(max-width:360px){
+      .wrap{width:calc(100% - 28px)}
+      .city-switch button{padding:9px 13px}
+      .hero-actions{grid-template-columns:1fr}
+      .benefit-grid{grid-template-columns:1fr}
+      .plan{grid-template-columns:1fr auto}
+      .plan-price{min-width:84px}
+      .plan-price strong{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="DIANA COSMETOLOGY, на главную">
+        <strong>DIANA COSMETOLOGY</strong><span>Тараклия • Кагул</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a><a href="#massage">Курсы массажа</a><a href="#benefits">Преимущества</a><a href="#booking">Запись</a>
+        <a class="btn mobile-book" href="#booking" style="display:none">Записаться</a>
+      </nav>
+      <a class="btn header-cta" href="#booking">Быстрая запись <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Косметология • эстетика • забота</div>
+          <h1>Естественная красота и <em>бережный уход</em> за кожей</h1>
+          <p class="hero-desc">Профессиональные чистки, пилинги, уходовые протоколы GIGI и скульптурно-лимфодренажный массаж лица с заметным результатом уже после первого сеанса.</p>
+          <div class="city-label">Выберите город приёма</div>
+          <div class="city-switch" role="group" aria-label="Город приёма">
+            <button type="button" data-city="Тараклия" aria-pressed="true">Тараклия</button>
+            <button type="button" data-city="Кагул" aria-pressed="false">Кагул</button>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="#booking">Записаться на процедуру <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#services">Смотреть прайс <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Абстрактная иллюстрация естественной красоты">
+          <div class="visual-backdrop"></div>
+          <div class="visual-inner">
+            <svg class="face-art" viewBox="0 0 220 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M110 24C69 24 48 59 51 111C54 164 76 215 110 238C144 215 166 164 169 111C172 59 151 24 110 24Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M77 112C87 105 98 105 106 111M114 111C123 105 135 105 144 112" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M110 112C106 133 101 148 105 153C108 156 113 156 117 153" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M91 180C103 188 118 188 130 180" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M37 247C62 225 83 220 110 220C137 220 158 225 183 247" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M51 84C33 59 37 30 60 17M169 84C187 59 183 30 160 17" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              <path d="M25 129C12 108 15 83 29 68M195 129C208 108 205 83 191 68" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              <circle cx="28" cy="169" r="3" fill="currentColor" opacity=".55"/><circle cx="190" cy="169" r="3" fill="currentColor" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="visual-note"><span>Ваше время для себя</span><strong>Красота в заботе</strong></div>
+          <div class="hero-index">01 / 04</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Уход и восстановление</div><h2>Основные процедуры</h2></div>
+          <p class="section-intro">Подбираю процедуры с учётом особенностей и текущего состояния вашей кожи. Стоимость указана в молдавских леях.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="card-top"><span class="number">01</span><span class="service-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M8 13c2-3 6-3 8 0M9 9h.01M15 9h.01"/></svg></span></div>
+            <h3>Чистка лица классическая</h3><p>Механическая чистка, комбинация с ультразвуком и энзимный пилинг.</p>
+            <div class="card-bottom"><div class="price">500 <small>lei</small></div><button class="choose" data-service="Чистка лица классическая">Выбрать ↗</button></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="card-top"><span class="number">02</span><span class="service-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11Z"/><path d="M9 15c.5 1.5 1.5 2.2 3 2.4"/></svg></span></div>
+            <h3>Чистка лица + пилинг</h3><p>На выбор: молочный, миндальный или мультипилинг.</p>
+            <div class="card-bottom"><div class="price">600 <small>lei</small></div><button class="choose" data-service="Чистка лица + пилинг">Выбрать ↗</button></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="card-top"><span class="number">03</span><span class="service-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c2.5 3 6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 3.5-7 6-10Z"/><path d="M8 14c1.2-1.8 2.5-2.5 4-2.5s2.8.7 4 2.5"/></svg></span></div>
+            <h3>Carboxy CO2 GIGI</h3><p>Неинвазивная карбокситерапия, включает в себя массаж лица.</p>
+            <div class="card-bottom"><div class="price">600 <small>lei</small></div><button class="choose" data-service="Carboxy CO2 GIGI">Выбрать ↗</button></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="card-top"><span class="number">04</span><span class="service-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 14 9l6 3-6 3-2 6-2-6-6-3 6-3 2-6Z"/></svg></span></div>
+            <h3>GIGI New Age G4</h3><p>Интенсивный антивозрастной и восстанавливающий уход.</p>
+            <div class="card-bottom"><div class="price">700 <small>lei</small></div><button class="choose" data-service="GIGI New Age G4">Выбрать ↗</button></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="card-top"><span class="number">05</span><span class="service-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12c2-4 5-6 8-6s6 2 8 6M4 15c2 3 5 4 8 4s6-1 8-4"/><path d="M12 6V3"/></svg></span></div>
+            <h3>Массаж лица + энзимный пилинг</h3><p>Лимфодренажный или классический массаж с мягким обновлением кожи.</p>
+            <div class="card-bottom"><div class="price">300 <small>lei</small></div><button class="choose" data-service="Массаж лица + энзимный пилинг">Выбрать ↗</button></div>
+          </article>
+          <article class="service-card reveal" style="background:#E8EDE6;border-color:#E0E6DD;justify-content:center">
+            <div class="eyebrow">Индивидуальный подход</div>
+            <h3 style="font-size:30px;margin:19px 0 10px">Уход, который начинается с диалога</h3>
+            <p style="color:#667164">Помогу сориентироваться в процедурах и подобрать подходящий вариант на консультации.</p>
+            <a href="#booking" class="choose" style="align-self:flex-start">Обсудить уход ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="massage">
+      <div class="wrap massage-grid">
+        <div class="massage-aside reveal">
+          <div class="eyebrow">Ритуал заботы о себе</div>
+          <h2>Массаж лица и абонементы</h2>
+          <p>Скульптурно-лимфодренажная техника помогает расслабить мышцы лица и сделать контуры визуально более выразительными.</p>
+          <div class="city-label">Цены для города</div>
+          <div class="city-switch" role="group" aria-label="Город для расчёта стоимости массажа">
+            <button type="button" data-city="Тараклия" aria-pressed="true">Тараклия</button>
+            <button type="button" data-city="Кагул" aria-pressed="false">Кагул</button>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="plans" id="plans">
+            <article class="plan">
+              <div><h3>Разовый сеанс</h3><p>Массаж лица · 60 минут</p></div>
+              <div class="plan-price"><strong data-price="single">300 lei</strong><span>Один визит</span></div>
+            </article>
+            <article class="plan">
+              <div><h3>Курс 5 сеансов</h3><p>По 60 минут каждый</p></div>
+              <div class="plan-price"><strong data-price="five">1400 lei</strong><span class="saving" data-saving="five">Экономия 100 lei</span></div>
+            </article>
+            <article class="plan">
+              <div><h3>Курс 7 сеансов</h3><p>По 60 минут каждый</p></div>
+              <div class="plan-price"><strong data-price="seven">2000 lei</strong><span class="saving" data-saving="seven">Экономия 100 lei</span></div>
+            </article>
+            <article class="plan">
+              <div><h3>Курс 10 сеансов</h3><p>Выгодный максимум · по 60 минут</p></div>
+              <div class="plan-price"><strong data-price="ten">2700 lei</strong><span class="saving" data-saving="ten">Экономия 300 lei</span></div>
+            </article>
+          </div>
+          <div class="massage-note">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M12 11v5M12 7h.01"/></svg>
+            <span>Эффект от массажа заметен уже после первой процедуры, но для более выраженного и стойкого результата рекомендуется проходить процедуру курсом.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="benefits">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Внимание к деталям</div><h2>Почему выбирают меня</h2></div>
+          <p class="section-intro">Спокойная атмосфера, внимательное отношение и профессиональный подход на каждом этапе ухода.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit reveal"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Профессиональная косметика</h3><p>Работа на проверенных протоколах GIGI.</p></article>
+          <article class="benefit reveal"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></div><h3>Индивидуальный уход</h3><p>Подбор процедур под тип и состояние вашей кожи.</p></article>
+          <article class="benefit reveal"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10 12 3l9 7v10H3V10Z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Два города приёма</h3><p>Удобная запись в Тараклии и Кагуле.</p></article>
+          <article class="benefit reveal"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Комфорт и стерильность</h3><p>Внимание к чистоте, комфорту и здоровому результату.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="wrap">
+        <div class="booking-shell reveal">
+          <div class="booking-intro">
+            <div><div class="eyebrow">Буду рада знакомству</div><h2>Время позаботиться о себе</h2><p>Оставьте заявку, и мы согласуем удобное время и город приёма.</p></div>
+            <div class="booking-mark" aria-hidden="true">d.</div>
+          </div>
+          <div class="booking-form">
+            <div class="form-title">Запись на процедуру</div>
+            <form id="bookingForm">
+              <div class="form-grid">
+                <div class="field"><label for="citySelect">Город приёма</label><select id="citySelect" required><option value="Тараклия">Тараклия</option><option value="Кагул">Кагул</option></select></div>
+                <div class="field"><label for="serviceSelect">Процедура</label><select id="serviceSelect" required>
+                  <option value="">Выберите услугу</option>
+                  <option>Чистка лица классическая</option><option>Чистка лица + пилинг</option><option>Carboxy CO2 GIGI</option><option>GIGI New Age G4</option><option>Массаж лица + энзимный пилинг</option>
+                  <option>Разовый сеанс массажа лица (60 минут)</option><option>Курс массажа лица · 5 сеансов</option><option>Курс массажа лица · 7 сеансов</option><option>Курс массажа лица · 10 сеансов</option>
+                </select></div>
+                <div class="selected-price field full" id="selectedPrice" aria-live="polite"></div>
+                <div class="field full"><label for="clientName">Ваше имя</label><input id="clientName" name="name" type="text" placeholder="Как к вам обращаться?" autocomplete="name" required maxlength="70"></div>
+                <div class="field full"><label for="comment">Удобный день / комментарий</label><textarea id="comment" name="comment" placeholder="Например, будни после 16:00"></textarea></div>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="button" id="instagramSend">Отправить в Instagram Direct ↗</button>
+                <button class="btn btn-outline" type="button" id="messengerSend">WhatsApp / Telegram ↗</button>
+              </div>
+              <p class="form-hint">Для отправки через Instagram заявка скопируется в буфер обмена, а профиль откроется в новой вкладке. Ссылки на мессенджеры можно заменить на ваши контакты в коде.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-brand"><strong>DIANA COSMETOLOGY</strong><span>Тараклия • Кагул</span><span class="footer-meta">© <span id="year"></span> Все права защищены</span></div>
+      <div class="footer-links"><span>Приём: Тараклия / Кагул</span><a href="https://www.instagram.com/cosmetology.diana_/" target="_blank" rel="noopener noreferrer">@cosmetology.diana_ ↗</a></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const prices = {
+        "Тараклия": {single:300, five:1400, seven:2000, ten:2700, savings:{five:100,seven:100,ten:300}},
+        "Кагул": {single:350, five:1650, seven:2350, ten:3300, savings:{five:100,seven:100,ten:200}}
+      };
+      const fixedPrices = {
+        "Чистка лица классическая":500,
+        "Чистка лица + пилинг":600,
+        "Carboxy CO2 GIGI":600,
+        "GIGI New Age G4":700,
+        "Массаж лица + энзимный пилинг":300
+      };
+      const courseKeys = {
+        "Разовый сеанс массажа лица (60 минут)":"single",
+        "Курс массажа лица · 5 сеансов":"five",
+        "Курс массажа лица · 7 сеансов":"seven",
+        "Курс массажа лица · 10 сеансов":"ten"
+      };
+      let currentCity = "Тараклия";
+      const citySelect = document.getElementById("citySelect");
+      const serviceSelect = document.getElementById("serviceSelect");
+      const selectedPrice = document.getElementById("selectedPrice");
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      function notify(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+      function updatePriceDisplay() {
+        document.querySelectorAll("[data-price]").forEach(el => {
+          const key = el.dataset.price;
+          el.textContent = prices[currentCity][key].toLocaleString("ru-RU") + " lei";
+        });
+        document.querySelectorAll("[data-saving]").forEach(el => {
+          const key = el.dataset.saving;
+          el.textContent = "Экономия " + prices[currentCity].savings[key] + " lei";
+        });
+        updateSelectedPrice();
+      }
+      function setCity(city) {
+        if (!prices[city]) return;
+        currentCity = city;
+        document.querySelectorAll("[data-city]").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.city === city));
+        });
+        citySelect.value = city;
+        updatePriceDisplay();
+      }
+      function updateSelectedPrice() {
+        const service = serviceSelect.value;
+        if (!service) { selectedPrice.textContent = ""; return; }
+        const amount = fixedPrices[service] ?? (courseKeys[service] ? prices[currentCity][courseKeys[service]] : null);
+        selectedPrice.textContent = amount == null ? "" : "Стоимость: " + amount.toLocaleString("ru-RU") + " lei";
+      }
+      document.querySelectorAll("[data-city]").forEach(btn => btn.addEventListener("click", () => setCity(btn.dataset.city)));
+      citySelect.addEventListener("change", () => setCity(citySelect.value));
+      serviceSelect.addEventListener("change", updateSelectedPrice);
+
+      document.querySelectorAll(".choose").forEach(btn => btn.addEventListener("click", () => {
+        serviceSelect.value = btn.dataset.service;
+        updateSelectedPrice();
+        document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+        setTimeout(() => serviceSelect.focus({preventScroll:true}), 450);
+      }));
+
+      function getRequest() {
+        const name = document.getElementById("clientName").value.trim();
+        const service = serviceSelect.value;
+        if (!name || !service) {
+          notify(!name ? "Пожалуйста, укажите ваше имя." : "Пожалуйста, выберите процедуру.");
+          (!name ? document.getElementById("clientName") : serviceSelect).focus();
+          return null;
+        }
+        const amount = fixedPrices[service] ?? (courseKeys[service] ? prices[currentCity][courseKeys[service]] : null);
+        const comment = document.getElementById("comment").value.trim();
+        return `Здравствуйте, Диана! Хочу записаться на процедуру.\n\nИмя: ${name}\nГород: ${currentCity}\nУслуга: ${service}${amount == null ? "" : "\nСтоимость: " + amount + " lei"}${comment ? "\nУдобный день / комментарий: " + comment : ""}`;
+      }
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const area = document.createElement("textarea");
+            area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+            document.body.appendChild(area); area.select();
+            const ok = document.execCommand("copy"); area.remove();
+            if (!ok) throw new Error("copy failed");
+          }
+          return true;
+        } catch (_) { return false; }
+      }
+      document.getElementById("instagramSend").addEventListener("click", async () => {
+        const request = getRequest();
+        if (!request) return;
+        const copied = await copyText(request);
+        if (copied) notify("Заявка скопирована. Вставьте её в Instagram Direct.");
+        else notify("Не удалось скопировать автоматически. Скопируйте текст заявки вручную.");
+        window.open("https://www.instagram.com/cosmetology.diana_/", "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("messengerSend").addEventListener("click", async () => {
+        const request = getRequest();
+        if (!request) return;
+        await copyText(request);
+        // Замените ссылки ниже на реальные номера и имена пользователя.
+        const WHATSAPP_URL = "https://wa.me/00000000000";
+        const TELEGRAM_URL = "https://t.me/your_username";
+        notify("Заявка скопирована. Замените демонстрационные ссылки на реальные контакты.");
+        window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+        // Telegram: https://t.me/your_username
+        // При необходимости замените WhatsApp URL на Telegram URL.
+      });
+
+      const menuToggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("mainNav");
+      menuToggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+      });
+      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        nav.classList.remove("open"); menuToggle.setAttribute("aria-expanded","false");
+      }));
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+          });
+        }, {threshold:.12});
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+      }
+      setCity("Тараклия");
+    })();
+  </script>
+</body>
+</html>
